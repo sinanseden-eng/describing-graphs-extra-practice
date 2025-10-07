@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Describing Trends: Interactive Revision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .correct {
+            border-color: #22c55e;
+        }
+        .incorrect {
+            border-color: #ef4444;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900">Describing Trends Revision</h1>
+            <p class="mt-3 text-lg text-gray-600">Practice using different structures to describe graphs.</p>
+        </header>
+
+        <main class="space-y-12">
+            <!-- Part 1: Quick Review -->
+            <section class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold mb-4">Part 1: Quick Review - The Two Structures</h2>
+                <p class="text-gray-600 mb-4">Remember, we can describe trends in two main ways. Look at the example graph below:</p>
+                <div class="chart-container mb-6">
+                    <canvas id="exampleChart"></canvas>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-blue-800">Structure 1: Verb + Adverb</h3>
+                        <p class="text-sm text-blue-700 mt-1">Describes the *action* of changing.</p>
+                        <p class="mt-2 italic">"Between 2018 and 2022, vinyl record sales **grew steadily**."</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-blue-800">Structure 2: Adjective + Noun</h3>
+                        <p class="text-sm text-blue-700 mt-1">Names the *change*.</p>
+                        <p class="mt-2 italic">"Between 2018 and 2022, there was a **steady growth** in vinyl record sales."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2: Vocabulary Box -->
+            <section class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold mb-4">Part 2: Vocabulary Box</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Verbs (Action)</th>
+                                <th scope="col" class="px-6 py-3">Nouns (The Change)</th>
+                                <th scope="col" class="px-6 py-3">Adjectives</th>
+                                <th scope="col" class="px-6 py-3">Adverbs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-medium">increase / rise / grow</td>
+                                <td class="px-6 py-4">an increase / a rise / a growth</td>
+                                <td class="px-6 py-4">dramatic / sharp / steady</td>
+                                <td class="px-6 py-4">dramatically / sharply / steadily</td>
+                            </tr>
+                            <tr class="bg-white border-b">
+                                <td class="px-6 py-4 font-medium">jump</td>
+                                <td class="px-6 py-4">a jump</td>
+                                <td class="px-6 py-4">gradual / slight</td>
+                                <td class="px-6 py-4">gradually / slightly</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-medium">fall / decline / drop</td>
+                                <td class="px-6 py-4">a fall / a decline / a drop</td>
+                                <td class="px-6 py-4"></td>
+                                <td class="px-6 py-4"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Part 3: Practice Zone -->
+            <section class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold mb-4">Part 3: Practice Zone - Sentence Transformation</h2>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-semibold text-lg">Activity A: Rewrite using a Verb + Adverb.</h3>
+                        <div class="mt-4 space-y-4">
+                            <div>
+                                <p class="text-gray-600">1. **Original:** There has been a dramatic rise in the price of concert tickets.</p>
+                                <textarea id="q1" class="mt-2 w-full p-2 border border-gray-300 rounded-md" rows="2" placeholder="Your sentence..."></textarea>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">2. **Original:** We saw a slight decline in CD sales last year.</p>
+                                <textarea id="q2" class="mt-2 w-full p-2 border border-gray-300 rounded-md" rows="2" placeholder="Your sentence..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg">Activity B: Rewrite using an Adjective + Noun.</h3>
+                        <div class="mt-4 space-y-4">
+                            <div>
+                                <p class="text-gray-600">1. **Original:** The number of streaming subscribers has increased sharply.</p>
+                                <textarea id="q3" class="mt-2 w-full p-2 border border-gray-300 rounded-md" rows="2" placeholder="Your sentence..."></textarea>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">2. **Original:** The use of personal stereos fell gradually over the decade.</p>
+                                <textarea id="q4" class="mt-2 w-full p-2 border border-gray-300 rounded-md" rows="2" placeholder="Your sentence..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 4: Application Zone -->
+            <section class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold mb-4">Part 4: Application Zone - Describe the Graphs</h2>
+                <p class="text-gray-600 mb-6">Look at the two graphs below. For each one, write one complete sentence describing the trend.</p>
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="font-semibold text-lg">Graph 1: Digital Album Sales (2019-2022)</h3>
+                        <div class="chart-container my-4">
+                            <canvas id="declineChart"></canvas>
+                        </div>
+                        <textarea id="q5" class="mt-2 w-full p-2 border border-gray-300 rounded-md" rows="2" placeholder="Your sentence..."></textarea>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg">Graph 2: Popularity of TikTok (2018-2022)</h3>
+                        <div class="chart-container my-4">
+                            <canvas id="jumpChart"></canvas>
+                        </div>
+                        <textarea id="q6" class="mt-2 w-full p-2 border border-gray-300 rounded-md" rows="2" placeholder="Your sentence..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 text-center">
+                <button id="check-btn" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition">Check Answers</button>
+                <p id="feedback-message" class="mt-4 h-6 text-lg font-semibold"></p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const checkBtn = document.getElementById('check-btn');
+        const feedbackMessage = document.getElementById('feedback-message');
+
+        const answers = {
+            q1: ["the price of concert tickets has risen dramatically", "the price of concert tickets rose dramatically"],
+            q2: ["cd sales declined slightly last year", "cd sales fell slightly last year"],
+            q3: ["there has been a sharp increase in the number of streaming subscribers", "there was a sharp increase in the number of streaming subscribers"],
+            q4: ["there was a gradual fall in the use of personal stereos over the decade", "there was a gradual decline in the use of personal stereos over the decade"],
+        };
+
+        checkBtn.addEventListener('click', () => {
+            let allCorrect = true;
+            
+            for (const id in answers) {
+                const input = document.getElementById(id);
+                const userValue = input.value.trim().toLowerCase().replace(/[.,]/g, '');
+                
+                if (answers[id].includes(userValue)) {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                } else {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                    allCorrect = false;
+                }
+            }
+            
+            ['q5', 'q6'].forEach(id => {
+                const input = document.getElementById(id);
+                 if(input.value.trim() === '') {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                    allCorrect = false;
+                 } else {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                 }
+            });
+
+            feedbackMessage.classList.remove('text-green-600', 'text-red-600');
+            if(allCorrect) {
+                feedbackMessage.textContent = 'Great job! All answers are looking good.';
+                feedbackMessage.classList.add('text-green-600');
+            } else {
+                feedbackMessage.textContent = 'Some answers need another look. Check the red boxes.';
+                feedbackMessage.classList.add('text-red-600');
+            }
+        });
+
+        // Chart.js implementation
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: { enabled: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { display: false },
+                    grid: { drawOnChartArea: false, drawTicks: false }
+                },
+                x: {
+                    ticks: { color: '#6b7280' },
+                    grid: { drawOnChartArea: false }
+                }
+            }
+        };
+
+        // Example Chart (Steady Growth)
+        const exampleCtx = document.getElementById('exampleChart').getContext('2d');
+        new Chart(exampleCtx, {
+            type: 'line',
+            data: {
+                labels: ['2018', '2019', '2020', '2021', '2022'],
+                datasets: [{
+                    label: 'Vinyl Record Sales',
+                    data: [10, 15, 20, 25, 30],
+                    borderColor: '#4338ca',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: { ...chartOptions, plugins: { ...chartOptions.plugins, title: { display: true, text: 'Vinyl Record Sales (Steady Growth)', color: '#374151' } } }
+        });
+
+        // Decline Chart (Sharp Decline)
+        const declineCtx = document.getElementById('declineChart').getContext('2d');
+        new Chart(declineCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2019', '2020', '2021', '2022'],
+                datasets: [{
+                    label: 'Digital Album Sales',
+                    data: [80, 50, 30, 15],
+                    backgroundColor: '#fca5a5',
+                    borderColor: '#b91c1c',
+                    borderWidth: 1
+                }]
+            },
+            options: { ...chartOptions, plugins: { ...chartOptions.plugins, title: { display: true, text: 'Digital Album Sales (Sharp Decline)', color: '#374151' } } }
+        });
+
+        // Jump Chart (Dramatic Jump)
+        const jumpCtx = document.getElementById('jumpChart').getContext('2d');
+        new Chart(jumpCtx, {
+            type: 'line',
+            data: {
+                labels: ['2018', '2019', '2020', '2021', '2022'],
+                datasets: [{
+                    label: 'Popularity of TikTok',
+                    data: [5, 10, 15, 60, 85],
+                    borderColor: '#16a34a',
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { ...chartOptions, plugins: { ...chartOptions.plugins, title: { display: true, text: 'Popularity of TikTok (Dramatic Jump)', color: '#374151' } } }
+        });
+
+    </script>
+</body>
+</html>
+
